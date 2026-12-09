@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agenda de Visitas Técnicas | SENAI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="largura">
+            <p class="instituicao">SENAI</p>
+            <h1>Agenda de Visitas Técnicas</h1>
+        </div>
+    </header>
+
+    <main class="largura">
+        <section class="painel" aria-labelledby="titulo-formulario">
+            <h2 id="titulo-formulario">Cadastrar visita</h2>
+
+            <form id="form-visita">
+                <div class="campos">
+                    <label class="campo-inteiro">Empresa
+                        <input name="empresa" type="text" placeholder="Ex.: Cerâmica Vale Azul" required>
+                    </label>
+
+                    <label>Cidade
+                        <input name="cidade" type="text" placeholder="Ex.: Tijucas" required>
+                    </label>
+
+                    <label>Área
+                        <select name="area" required>
+                            <option value="">Selecione</option>
+                            <option>Automação</option>
+                            <option>Logística</option>
+                            <option>Produção</option>
+                        </select>
+                    </label>
+
+                    <label>Turma
+                        <input name="turma" type="text" placeholder="Ex.: DS 2026" required>
+                    </label>
+
+                    <label>Professor responsável
+                        <input name="professor" type="text" placeholder="Ex.: Ana Ribeiro" required>
+                    </label>
+
+                    <label>Data da visita
+                        <input name="data" type="date" required>
+                    </label>
+
+                    <label>Horário de saída
+                        <input name="horario" type="time" required>
+                    </label>
+
+                    <label class="campo-inteiro">Número de vagas
+                        <input name="vagas" type="number" min="1" step="1" placeholder="Ex.: 20" required>
+                    </label>
+
+                    <label class="campo-inteiro">Observações (opcional)
+                        <textarea name="observacoes" rows="3" placeholder="Ex.: Levar documento com foto"></textarea>
+                    </label>
+                </div>
+
+                <div class="acoes-formulario">
+                    <button id="botao-salvar" type="button">Cadastrar visita</button>
+                    <button id="botao-cancelar" type="button" class="segundario" hidden>Cancelar visita</button>
+                </div>
+                <p id="mensagem" role="status"></p>
+            </form>
+        </section>
+
+        <section aria-labelledby="titulo-lista">
+            <h2 id="titulo-lista">Visitas agendadas</h2>
+            <ul id="lista-visitas"></ul>
+        </section>
+    </main>
+
+        <template id="modelo-visita">
+        <li class="card">
+            <span class="area"></span>
+            <h3 class="empresa"></h3>
+            <p class="observacoes"></p>
+            <div class="acoes-card">
+                <button type="button" class="excluir">Excluir</button>
+            </div>
+        </li>
+    </template>
+</body>
+</html>
+
